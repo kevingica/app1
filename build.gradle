@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.7.18'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+}
+
+
+group = 'com.example'
+version = '0.1.0'
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+
+repositories { mavenCentral() }
+
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    runtimeOnly 'com.h2database:h2'
+
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+
+// SpringDoc for Boot 2.x
+    implementation 'org.springdoc:springdoc-openapi-ui:1.7.0'
+
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+
+bootJar { archiveFileName = 'knowledge-app.jar' }
+
+
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
